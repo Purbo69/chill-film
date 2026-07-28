@@ -26,6 +26,8 @@ const ICONS = {
     devices: <><rect x="3" y="4" width="13" height="11" rx="1.5" /><path d="M8 19h3m-1.5-4v4" /><rect x="15" y="9" width="6" height="11" rx="1.5" /></>,
     subtitles: <><path d="M4 5h16v11H8l-4 3V5Z" /><path d="M8 9h3m2 0h3m-8 3h5m2 0h1" /></>,
     pencil: <><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" /><path d="m14 7 3 3" /></>,
+    plus: <path d="M12 5v14M5 12h14" />,
+    trash: <><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13" /><path d="M10 11v5m4-5v5" /></>,
     party: <><path d="m4 20 4-12 8 8-12 4Z" /><path d="m9 7 1-4m5 8 5-1m-7-4 3-3m2 10 3 2" /></>,
 };
 
