@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 import {
   DeleteMovieModal,
@@ -10,27 +11,28 @@ import Navbar from "../components/layout/Navbar";
 import AppIcon from "../components/ui/AppIcon";
 
 import { myListMovies } from "../data/movies";
-
-const STORAGE_KEY = "chill-my-list";
-
-function loadMovies() {
-  try {
-    const storedMovies = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(storedMovies) ? storedMovies : myListMovies;
-  } catch {
-    return myListMovies;
-  }
-}
+import {
+  createMovie,
+  editMovie,
+  fetchMovies,
+  removeMovie,
+  selectMovies,
+  selectMoviesError,
+  selectMoviesStatus,
+} from "../store/redux/moviesSlice";
 
 function MyListPage() {
-  const [movies, setMovies] = useState(loadMovies);
+  const dispatch = useDispatch();
+  const movies = useSelector(selectMovies);
+  const status = useSelector(selectMoviesStatus);
+  const error = useSelector(selectMoviesError);
   const [editorMovie, setEditorMovie] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
   const [movieToDelete, setMovieToDelete] = useState(null);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
-  }, [movies]);
+    if (status === "idle") dispatch(fetchMovies());
+  }, [dispatch, status]);
 
   function openCreateForm() {
     setEditorMovie(null);
@@ -42,32 +44,26 @@ function MyListPage() {
     setFormOpen(true);
   }
 
-  function saveMovie(movieData) {
+  async function saveMovie(movieData) {
     if (editorMovie) {
-      setMovies((currentMovies) =>
-        currentMovies.map((movie) =>
-          movie.id === editorMovie.id
-            ? { ...movie, ...movieData, id: movie.id }
-            : movie,
-        ),
-      );
+      await dispatch(
+        editMovie({ id: editorMovie.id, movieData }),
+      ).unwrap();
     } else {
-      const newMovie = {
-        ...movieData,
-        id: `my-list-${Date.now()}`,
-      };
-      setMovies((currentMovies) => [newMovie, ...currentMovies]);
+      await dispatch(createMovie(movieData)).unwrap();
     }
 
     setFormOpen(false);
     setEditorMovie(null);
   }
 
-  function deleteMovie() {
-    setMovies((currentMovies) =>
-      currentMovies.filter((movie) => movie.id !== movieToDelete.id),
-    );
-    setMovieToDelete(null);
+  async function deleteMovie() {
+    try {
+      await dispatch(removeMovie(movieToDelete.id)).unwrap();
+      setMovieToDelete(null);
+    } catch {
+      // Pesan kegagalan disimpan dan ditampilkan dari state Redux.
+    }
   }
 
   return (
@@ -96,7 +92,22 @@ function MyListPage() {
             </button>
           </div>
 
-          {movies.length > 0 ? (
+          {error && (
+            <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              <span>{error}</span>
+              <button type="button" onClick={() => dispatch(fetchMovies())} className="rounded-full border border-red-300/40 px-4 py-1.5 text-xs font-semibold transition hover:bg-red-400/10">
+                Coba Lagi
+              </button>
+            </div>
+          )}
+
+          {status === "loading" && movies.length === 0 ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" aria-label="Memuat daftar film">
+              {Array.from({ length: 6 }, (_, index) => (
+                <div key={index} className="aspect-[2/3] animate-pulse rounded-lg bg-[#22282a]" />
+              ))}
+            </div>
+          ) : movies.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
               {movies.map((movie) => (
                 <MyListItem
@@ -141,6 +152,7 @@ function MyListPage() {
       {movieToDelete && (
         <DeleteMovieModal
           movie={movieToDelete}
+          error={error}
           onClose={() => setMovieToDelete(null)}
           onConfirm={deleteMovie}
         />

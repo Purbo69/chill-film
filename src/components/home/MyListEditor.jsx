@@ -7,6 +7,7 @@ import MovieCard from "./MovieCard";
 const EMPTY_FORM = {
   title: "",
   image: "",
+  posterId: "",
   badge: "",
   contentType: "film",
   ageRating: "13+",
@@ -64,12 +65,14 @@ function MovieFormModal({ movie, posterOptions, onClose, onSubmit }) {
   const [form, setForm] = useState(() => ({
     ...EMPTY_FORM,
     image: posterOptions[0]?.image || "",
+    posterId: posterOptions[0]?.id || "",
     ...movie,
     genres: Array.isArray(movie?.genres)
       ? movie.genres.join(", ")
       : movie?.genres || EMPTY_FORM.genres,
   }));
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -91,6 +94,7 @@ function MovieFormModal({ movie, posterOptions, onClose, onSubmit }) {
     setForm((current) => ({
       ...current,
       [name]: type === "checkbox" ? checked : value,
+      ...(name === "image" ? { posterId: "" } : {}),
     }));
     setError("");
   }
@@ -100,10 +104,14 @@ function MovieFormModal({ movie, posterOptions, onClose, onSubmit }) {
       (option) => option.id === event.target.value,
     );
     if (!selected) return;
-    setForm((current) => ({ ...current, image: selected.image }));
+    setForm((current) => ({
+      ...current,
+      image: selected.image,
+      posterId: selected.id,
+    }));
   }
 
-  function submitForm(event) {
+  async function submitForm(event) {
     event.preventDefault();
 
     if (!form.title.trim() || !form.image.trim()) {
@@ -116,13 +124,23 @@ function MovieFormModal({ movie, posterOptions, onClose, onSubmit }) {
       .map((genre) => genre.trim())
       .filter(Boolean);
 
-    onSubmit({
-      ...form,
-      title: form.title.trim(),
-      image: form.image.trim(),
-      badge: form.badge.trim(),
-      genres: genres.length > 0 ? genres : ["Drama"],
-    });
+    setSaving(true);
+    try {
+      await onSubmit({
+        ...form,
+        title: form.title.trim(),
+        image: form.image.trim(),
+        badge: form.badge.trim(),
+        genres: genres.length > 0 ? genres : ["Drama"],
+      });
+    } catch (requestError) {
+      setError(
+        typeof requestError === "string"
+          ? requestError
+          : requestError.message || "Data gagal disimpan.",
+      );
+      setSaving(false);
+    }
   }
 
   return createPortal(
@@ -268,8 +286,12 @@ function MovieFormModal({ movie, posterOptions, onClose, onSubmit }) {
               <button type="button" onClick={onClose} className="rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold transition hover:bg-white/10">
                 Batal
               </button>
-              <button type="submit" className="rounded-full bg-[#0f1e93] px-5 py-2.5 text-sm font-semibold transition hover:bg-[#182bb8]">
-                {movie ? "Simpan Perubahan" : "Tambah ke Daftar"}
+              <button disabled={saving} type="submit" className="rounded-full bg-[#0f1e93] px-5 py-2.5 text-sm font-semibold transition hover:bg-[#182bb8] disabled:cursor-wait disabled:opacity-60">
+                {saving
+                  ? "Menyimpan..."
+                  : movie
+                    ? "Simpan Perubahan"
+                    : "Tambah ke Daftar"}
               </button>
             </div>
           </div>
@@ -280,7 +302,7 @@ function MovieFormModal({ movie, posterOptions, onClose, onSubmit }) {
   );
 }
 
-function DeleteMovieModal({ movie, onClose, onConfirm }) {
+function DeleteMovieModal({ movie, error, onClose, onConfirm }) {
   useEffect(() => {
     function closeOnEscape(event) {
       if (event.key === "Escape") onClose();
@@ -300,6 +322,7 @@ function DeleteMovieModal({ movie, onClose, onConfirm }) {
         <p className="mt-2 text-sm leading-6 text-[#c1c2c4]">
           “{movie.title}” akan dihapus dari koleksi yang tersimpan di perangkat ini.
         </p>
+        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
         <div className="mt-6 flex justify-end gap-3">
           <button type="button" onClick={onClose} className="rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold transition hover:bg-white/10">Batal</button>
           <button type="button" onClick={onConfirm} className="rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold transition hover:bg-red-500">Hapus</button>

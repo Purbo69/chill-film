@@ -1,0 +1,160 @@
+{
+  "movies": [
+    {
+      "id": "my-list-1",
+      "title": "The Tomorrow War",
+      "posterId": "my-list-1",
+      "badge": "Episode Baru",
+      "contentType": "film",
+      "ageRating": "13+",
+      "genres": [
+        "Aksi",
+        "Fiksi Ilmiah"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-2",
+      "title": "Baymax!",
+      "posterId": "my-list-2",
+      "badge": "",
+      "contentType": "series",
+      "ageRating": "7+",
+      "genres": [
+        "Animasi",
+        "Keluarga"
+      ],
+      "topTen": true
+    },
+    {
+      "id": "my-list-3",
+      "title": "My Hero Academia",
+      "posterId": "my-list-3",
+      "badge": "Episode Baru",
+      "contentType": "series",
+      "ageRating": "13+",
+      "genres": [
+        "Anime",
+        "Aksi"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-4",
+      "title": "Blue Lock",
+      "posterId": "my-list-4",
+      "badge": "Episode Baru",
+      "contentType": "series",
+      "ageRating": "13+",
+      "genres": [
+        "Anime",
+        "Olahraga"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-5",
+      "title": "Ted Lasso",
+      "posterId": "my-list-5",
+      "badge": "Episode Baru",
+      "contentType": "series",
+      "ageRating": "16+",
+      "genres": [
+        "Komedi",
+        "Drama"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-6",
+      "title": "Duty After School",
+      "posterId": "my-list-6",
+      "badge": "Episode Baru",
+      "contentType": "series",
+      "ageRating": "18+",
+      "genres": [
+        "Aksi",
+        "Thriller"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-7",
+      "title": "Suzume",
+      "posterId": "my-list-7",
+      "badge": "",
+      "contentType": "film",
+      "ageRating": "13+",
+      "genres": [
+        "Anime",
+        "Fantasi"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-8",
+      "title": "Guardians of the Galaxy",
+      "posterId": "my-list-8",
+      "badge": "",
+      "contentType": "film",
+      "ageRating": "13+",
+      "genres": [
+        "Aksi",
+        "Fiksi Ilmiah"
+      ],
+      "topTen": true
+    },
+    {
+      "id": "my-list-9",
+      "title": "Spider-Man: Across the Spider-Verse",
+      "posterId": "my-list-9",
+      "badge": "",
+      "contentType": "film",
+      "ageRating": "13+",
+      "genres": [
+        "Animasi",
+        "Aksi"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-10",
+      "title": "Sonic 2",
+      "posterId": "my-list-10",
+      "badge": "",
+      "contentType": "film",
+      "ageRating": "7+",
+      "genres": [
+        "Petualangan",
+        "Komedi"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-11",
+      "title": "M3GAN",
+      "posterId": "my-list-11",
+      "badge": "",
+      "contentType": "film",
+      "ageRating": "18+",
+      "genres": [
+        "Horor",
+        "Fiksi Ilmiah"
+      ],
+      "topTen": false
+    },
+    {
+      "id": "my-list-12",
+      "title": "Dilan 1990",
+      "posterId": "my-list-12",
+      "badge": "",
+      "contentType": "film",
+      "ageRating": "13+",
+      "genres": [
+        "Drama",
+        "Romantis"
+      ],
+      "topTen": false
+    }
+  ]
+}
