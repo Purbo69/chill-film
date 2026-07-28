@@ -39,6 +39,12 @@ function hydrateMovie(movie) {
   return {
     ...movie,
     image: movie.image || catalogMovie?.image || myListMovies[0].image,
+    genres: Array.isArray(movie.genres)
+      ? movie.genres
+      : String(movie.genres || "")
+          .split(",")
+          .map((genre) => genre.trim())
+          .filter(Boolean),
   };
 }
 
@@ -49,6 +55,9 @@ function serializeMovie(movie) {
   const serializedMovie = {
     ...movie,
     posterId: catalogMovie?.id || movie.posterId || "",
+    genres: Array.isArray(movie.genres)
+      ? movie.genres.join(", ")
+      : movie.genres,
   };
 
   if (catalogMovie) delete serializedMovie.image;
